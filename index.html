@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="강태호 · 풀스택 개발자 포트폴리오" />
+  <title>강태호 | Fullstack Developer Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <!-- ================= NAV ================= -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="#top" class="nav__logo">KTH<span>.</span></a>
+      <nav class="nav__links">
+        <a href="#profile">Profile</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="https://github.com/amibo1347" target="_blank" rel="noopener" class="nav__github">GitHub ↗</a>
+      </nav>
+      <button class="nav__toggle" id="navToggle" aria-label="메뉴 열기">☰</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ================= HERO / PROFILE ================= -->
+    <section class="hero" id="profile">
+      <div class="hero__inner">
+        <div class="hero__text">
+          <p class="hero__hi">안녕하세요, 저는</p>
+          <h1 class="hero__name">강태호<span class="accent">.</span></h1>
+          <h2 class="hero__role">Fullstack Developer</h2>
+          <p class="hero__tagline">
+            Java · Spring Boot 기반 백엔드부터 React 프론트엔드, iOS까지
+            <br />서비스의 전체 흐름을 직접 설계하고 구현합니다.
+          </p>
+
+        <ul class="profile-card">
+          <li>
+            <span class="profile-card__k">학력</span>
+            <span class="profile-card__v">
+              <b>인덕대학교</b> 컴퓨터소프트웨어학과 <em>졸업</em>
+              <small>2020.03 ~ 2026.02 · 학점 3.18 / 4.5</small>
+            </span>
+          </li>
+          <li>
+            <span class="profile-card__k">병역</span>
+            <span class="profile-card__v">
+              <b>군필</b> 육군 병장 만기전역
+              <small>2021.10 입대 ~ 2023.04 전역</small>
+            </span>
+          </li>
+          <li>
+            <span class="profile-card__k">자격증</span>
+            <span class="profile-card__v">
+              <span class="cert"><b>정보처리산업기사</b> 필기 합격 <small>2026.03 · 한국산업인력공단</small></span>
+              <span class="cert"><b>1종 보통 운전면허</b> 취득 <small>2020.10 · 경찰청</small></span>
+            </span>
+          </li>
+          <li>
+            <span class="profile-card__k">Email</span>
+            <span class="profile-card__v"><a href="mailto:taeho1630@naver.com">taeho1630@naver.com</a></span>
+          </li>
+          <li>
+            <span class="profile-card__k">Phone</span>
+            <span class="profile-card__v">010-2613-6391</span>
+          </li>
+          <li>
+            <span class="profile-card__k">GitHub</span>
+            <span class="profile-card__v"><a href="https://github.com/amibo1347" target="_blank" rel="noopener">github.com/amibo1347</a></span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= SKILLS ================= -->
+    <section class="section" id="skills">
+      <div class="section__head">
+        <span class="section__num">01.</span>
+        <h2 class="section__title">Tech Stack</h2>
+        <p class="section__desc">사용 가능한 기술을 카테고리별 키워드로 정리했습니다.</p>
+      </div>
+      <div class="skills" id="skillsGrid"><!-- rendered by js --></div>
+    </section>
+
+    <!-- ================= PROJECTS ================= -->
+    <section class="section" id="projects">
+      <div class="section__head">
+        <span class="section__num">02.</span>
+        <h2 class="section__title">Projects</h2>
+        <p class="section__desc">팀 · 개인 프로젝트를 최신순으로 정리했습니다.</p>
+      </div>
+      <div class="projects" id="projectsGrid"><!-- rendered by js --></div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="footer__links">
+      <a href="https://github.com/amibo1347" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:taeho1630@naver.com">Email</a>
+      <a href="tel:01026136391">Phone</a>
+    </div>
+    <p class="footer__copy">© 2026 강태호 · Fullstack Developer Portfolio</p>
+  </footer>
+
+  <script src="./js/data.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+</html>
