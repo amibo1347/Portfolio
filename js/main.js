@@ -1,11 +1,43 @@
 /* 렌더링 & 인터랙션 */
 (function () {
   // ---------- Skills ----------
+  const levels = typeof SKILL_LEVELS !== "undefined" ? SKILL_LEVELS : [];
+  function levelLabel(key) {
+    const found = levels.filter(function (l) { return l.key === key; })[0];
+    return found ? found.label : "";
+  }
+
+  // 숙련도 범례
+  const skillsLegend = document.getElementById("skillsLegend");
+  if (skillsLegend && levels.length) {
+    skillsLegend.innerHTML = levels
+      .map(function (l) {
+        return (
+          '<li class="legend__item">' +
+          '<span class="legend__dot legend__dot--' + l.key + '"></span>' +
+          '<b>' + l.label + "</b>" +
+          "<span>" + l.desc + "</span>" +
+          "</li>"
+        );
+      })
+      .join("");
+  }
+
   const skillsGrid = document.getElementById("skillsGrid");
   if (skillsGrid && typeof SKILLS !== "undefined") {
     skillsGrid.innerHTML = SKILLS.map(function (group) {
       const chips = group.items
-        .map(function (i) { return '<li class="chip">' + i + "</li>"; })
+        .map(function (i) {
+          const name = typeof i === "string" ? i : i.name;
+          const level = typeof i === "string" ? "" : i.level;
+          if (!level) return '<li class="chip">' + name + "</li>";
+          return (
+            '<li class="chip chip--' + level + '" title="' + levelLabel(level) + '">' +
+            name +
+            '<span class="chip__level">' + levelLabel(level) + "</span>" +
+            "</li>"
+          );
+        })
         .join("");
       return (
         '<div class="skill-group">' +

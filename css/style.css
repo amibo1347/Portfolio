@@ -110,22 +110,53 @@ b { font-weight: 700; color: var(--ink); }
 .section__desc { color: var(--text); font-size: 1.02rem; }
 
 /* ---------------- SKILLS ---------------- */
-.skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+/* 카드가 내용 높이만큼만 차지하고 빈 공간 없이 채워지도록 masonry(다단) 배치 */
+.skills { columns: 300px; column-gap: 20px; }
 .skill-group {
   background: var(--card); border: 1px solid var(--border);
-  border-radius: var(--radius); padding: 22px 24px 24px;
+  border-radius: var(--radius); padding: 20px 22px 22px;
   transition: transform .2s, box-shadow .2s, border-color .2s;
+  break-inside: avoid; -webkit-column-break-inside: avoid;
+  display: inline-block; width: 100%; margin-bottom: 20px;
 }
 .skill-group:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); border-color: var(--accent); }
 .skill-group__title {
   color: var(--muted); font-size: .78rem; font-weight: 700; letter-spacing: .06em;
-  text-transform: uppercase; margin-bottom: 15px;
+  text-transform: uppercase; margin-bottom: 13px;
 }
 .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
 .chip {
   background: var(--accent-soft); color: var(--accent-ink);
   padding: 6px 13px; border-radius: 8px; font-size: .85rem; font-weight: 600;
+  display: inline-flex; align-items: center; gap: 7px;
 }
+/* 숙련도 배지 */
+.chip__level {
+  font-size: .66rem; font-weight: 700; letter-spacing: .02em;
+  padding: 1px 6px; border-radius: 5px; line-height: 1.5;
+}
+/* 주력 */
+.chip--core { background: var(--accent); color: #fff; box-shadow: 0 2px 8px rgba(37,99,235,.22); }
+.chip--core .chip__level { background: rgba(255,255,255,.24); color: #fff; }
+/* 활용 */
+.chip--work { background: var(--accent-soft); color: var(--accent-ink); }
+.chip--work .chip__level { background: rgba(37,99,235,.14); color: var(--accent-ink); }
+/* 기초 */
+.chip--basic { background: var(--bg-soft); color: var(--muted); border: 1px solid var(--border); font-weight: 500; }
+.chip--basic .chip__level { background: #eceff4; color: var(--muted); }
+
+/* 숙련도 범례 */
+.legend {
+  list-style: none; display: flex; flex-wrap: wrap; gap: 10px 22px;
+  margin-bottom: 22px; padding: 14px 18px;
+  background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+}
+.legend__item { display: flex; align-items: center; gap: 8px; font-size: .82rem; color: var(--muted); }
+.legend__item b { color: var(--ink); font-size: .85rem; font-weight: 700; }
+.legend__dot { width: 10px; height: 10px; border-radius: 50%; flex: 0 0 auto; }
+.legend__dot--core { background: var(--accent); }
+.legend__dot--work { background: #a8c2f7; }
+.legend__dot--basic { background: var(--border-strong); }
 
 /* ---------------- PROJECTS ---------------- */
 .projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 24px; }
@@ -183,4 +214,5 @@ b { font-weight: 700; color: var(--ink); }
   .nav__links.is-open { max-height: 320px; padding-top: 12px; padding-bottom: 18px; }
   .nav__links a { width: 100%; padding: 9px 0; }
   .section { padding: 56px 24px; }
+  .legend { flex-direction: column; gap: 9px; }
 }
