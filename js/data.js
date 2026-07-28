@@ -113,6 +113,9 @@ const PROJECTS = [
     stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS", "Prisma", "PostgreSQL (Neon)", "JWT", "Tesseract.js", "Vercel"],
     desc: "로스트아크 공식 오픈 API로 캐릭터·원정대 정보를 조회하고, 전투력 중앙값 분포와 성장 추이를 DB에 누적해 시각화하는 웹 서비스. 주간 숙제 플래너는 로그인 시 계정에 동기화되며, 재련·치명타 계산기와 Tesseract.js OCR로 게임 화면을 인식해 젬 조합을 추천하는 시뮬레이터를 구현했습니다.",
     demo: "https://loa-helper.o-r.kr",
+    account: [
+      { role: "로그인 불필요", note: "캐릭터 검색 · 계산기 · 시뮬레이터 · 시세 · 랭킹은 로그인 없이 모두 사용할 수 있습니다. 로그인은 숙제 플래너를 기기 간에 동기화할 때만 필요합니다." },
+    ],
   },
   {
     title: "MusicLV — 악기 쇼핑몰 · 공연 예매",
@@ -124,6 +127,9 @@ const PROJECTS = [
     desc: "부트캠프 프론트엔드 과제로 만든 스크롤 인터랙션 랜딩 페이지(canvas 이미지 시퀀스)를 드럼 연주 시퀀스로 바꾸고, 그 아래에 회원·상품·장바구니·주문·공연 예매·관리자까지 Spring Boot 백엔드를 붙여 풀스택 서비스로 확장한 프로젝트입니다. main 푸시 시 GitHub Actions가 OCI 서버에 SSH로 자동 배포합니다.",
     demo: "https://musiclv.p-e.kr",
     repo: "https://github.com/amibo1347/MusicLV",
+    account: [
+      { role: "관리자", id: "admin@musiclv.com", pw: "admin1234", note: "로그인 후 상단 메뉴에서 상품 · 공연 등록/수정, 주문 · 예매 상태 관리까지 확인할 수 있습니다. 일반 구매 흐름은 회원가입 없이 '비회원 주문'으로도 체험 가능합니다." },
+    ],
   },
   {
     title: "스마트 여행 플래너",
@@ -135,6 +141,9 @@ const PROJECTS = [
     desc: "여행 계획부터 예약·현지 기록·회고까지 하나로 잇는 PWA. Gemini API로 일차별 일정 초안과 회고 리포트를 생성하고, 예약 링크를 붙여넣으면 jsoup으로 Open Graph 메타를 파싱해 미리보기를 만듭니다. 사진·GPS 기록은 오프라인 큐에 쌓았다가 연결되면 자동 전송되며, Spring Boot jar 하나가 React 빌드까지 서빙합니다.",
     demo: "https://smart-planner.o-r.kr",
     repo: "https://github.com/amibo1347/smart-trip-guide",
+    account: [
+      { role: "일반 사용자", id: "test@naver.com", pw: "t1111111", note: "로그인하면 샘플 여행(오사카 3박 4일)이 있어 일정 · 지도 · 예산 · 기록 · 회고 기능을 바로 눌러볼 수 있습니다. 폰에서 접속해 홈 화면에 추가하면 PWA로 설치됩니다." },
+    ],
   },
   {
     title: "B2B 멀티테넌트 인트라넷 SaaS",
@@ -144,8 +153,11 @@ const PROJECTS = [
     image: "./assets/img/projects/teamIntranet.jpg",
     stack: ["Spring Boot", "Spring Security", "JWT", "JPA / Hibernate", "Thymeleaf", "Oracle Autonomous DB", "OCI (ARM)", "Nginx"],
     desc: "여러 회사가 하나의 시스템을 공유하면서도 데이터는 테넌트별로 완전히 분리되는 B2B 멀티테넌트 인트라넷 SaaS. Spring Security + JWT 기반 인증/인가와 테넌트 격리 구조를 설계하고, Oracle Cloud(ARM) + Nginx 환경에 배포했습니다.",
-    demo: "https://intranet-maker.n-e.kr",
+    demo: "https://intranet-maker.n-e.kr/testsamsung/login",
     repo: "https://github.com/amibo1347/bootcamp_team",
+    account: [
+      { role: "회사 관리자", id: "hgd1", pw: "t1111111", note: "위 Live Demo 는 데모 회사(testsamsung)의 로그인 화면으로 바로 연결됩니다. 회사 ADMIN 권한이라 전자결재 · 게시판 · 근태 · 조직 관리까지 모두 확인할 수 있습니다. (첫 화면부터 보려면 intranet-maker.n-e.kr 에서 회사 도메인에 testsamsung 입력)" },
+    ],
   },
   {
     title: "영화 추천 & AI 요약 플랫폼",

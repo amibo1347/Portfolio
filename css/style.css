@@ -178,6 +178,21 @@ b { font-weight: 700; color: var(--ink); }
 .card__desc { font-size: .92rem; color: var(--text); margin-bottom: 18px; flex: 1; }
 .card__tags { list-style: none; display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
 .tag { font-size: .76rem; font-weight: 600; color: var(--text); background: var(--bg-soft); border: 1px solid var(--border); padding: 4px 10px; border-radius: 6px; }
+.card__account {
+  background: var(--bg-soft); border: 1px dashed var(--border-strong);
+  border-radius: 8px; padding: 10px 12px; margin-bottom: 16px;
+}
+.card__account-label { display: block; font-size: .74rem; font-weight: 700; color: var(--muted); margin-bottom: 7px; letter-spacing: .02em; }
+.card__account-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: .78rem; padding: 2px 0; }
+.card__account-row code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: 5px; padding: 2px 7px; color: var(--ink); font-size: .76rem;
+}
+.card__account-role { font-weight: 600; color: var(--text); min-width: 52px; }
+.card__account-sep { color: var(--muted); }
+.card__account-note { color: var(--muted); font-size: .73rem; width: 100%; padding-left: 2px; }
+
 .card__links { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .card__link { font-size: .85rem; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; transition: all .18s; }
 .card__link--live {

@@ -64,6 +64,29 @@
       const links = demoLink || repoLink
         ? '<div class="card__links">' + demoLink + repoLink + "</div>"
         : "";
+      // 데모 사이트에 로그인이 필요한 경우, 바로 눌러볼 수 있도록 테스트 계정을 노출한다.
+      const account = p.account
+        ? '<div class="card__account">' +
+          '<span class="card__account-label">🔑 테스트 계정</span>' +
+          p.account
+            .map(function (a) {
+              // id/pw 가 없으면 안내 문구만 있는 행으로 렌더링한다.
+              const creds = a.id
+                ? '<code>' + a.id + "</code>" +
+                  '<span class="card__account-sep">/</span>' +
+                  '<code>' + a.pw + "</code>"
+                : "";
+              return (
+                '<div class="card__account-row">' +
+                '<span class="card__account-role">' + a.role + "</span>" +
+                creds +
+                (a.note ? '<span class="card__account-note">' + a.note + "</span>" : "") +
+                "</div>"
+              );
+            })
+            .join("") +
+          "</div>"
+        : "";
       return (
         '<article class="card">' +
         '<div class="card__thumb">' +
@@ -79,6 +102,7 @@
         "</ul>" +
         '<p class="card__desc">' + p.desc + "</p>" +
         '<ul class="card__tags">' + stack + "</ul>" +
+        account +
         links +
         "</div>" +
         "</article>"
