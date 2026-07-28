@@ -18,6 +18,8 @@ const SKILLS = [
       { name: "Spring Security", level: "work" },
       { name: "JWT", level: "work" },
       { name: "JPA / Hibernate", level: "work" },
+      { name: "Prisma ORM", level: "work" },
+      { name: "Flyway", level: "work" },
       { name: "Node.js", level: "basic" },
     ],
   },
@@ -27,6 +29,7 @@ const SKILLS = [
       { name: "Java", level: "core" },
       { name: "SQL", level: "work" },
       { name: "JavaScript", level: "work" },
+      { name: "TypeScript", level: "work" },
       { name: "HTML5", level: "work" },
       { name: "CSS3", level: "work" },
       { name: "Swift", level: "basic" },
@@ -40,6 +43,7 @@ const SKILLS = [
     items: [
       { name: "Oracle", level: "work" },
       { name: "MySQL", level: "work" },
+      { name: "PostgreSQL", level: "work" },
     ],
   },
   {
@@ -47,15 +51,20 @@ const SKILLS = [
     items: [
       { name: "Thymeleaf", level: "work" },
       { name: "React", level: "work" },
+      { name: "Next.js", level: "work" },
       { name: "Tailwind CSS", level: "work" },
+      { name: "Vite / PWA", level: "work" },
     ],
   },
   {
     category: "DevOps / Infra",
     items: [
       { name: "Git / GitHub", level: "work" },
+      { name: "GitHub Actions (CI/CD)", level: "work" },
+      { name: "Docker", level: "work" },
       { name: "Oracle Cloud (OCI · ARM)", level: "work" },
       { name: "Nginx", level: "basic" },
+      { name: "Vercel / Railway", level: "basic" },
       { name: "AWS", level: "basic" },
     ],
   },
@@ -95,6 +104,38 @@ const SKILL_LEVELS = [
 
 // ---------- 프로젝트 (최신순) ----------
 const PROJECTS = [
+  {
+    title: "LOA Helper — 로스트아크 종합 도우미",
+    period: "2026.06 ~ (진행 중)",
+    members: "1명",
+    tools: "Windows · VS Code · Claude Code",
+    image: "./assets/img/projects/loa-helper.jpg",
+    stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS", "Prisma", "PostgreSQL (Neon)", "JWT", "Tesseract.js", "Vercel"],
+    desc: "로스트아크 공식 오픈 API로 캐릭터·원정대 정보를 조회하고, 전투력 중앙값 분포와 성장 추이를 DB에 누적해 시각화하는 웹 서비스. 주간 숙제 플래너는 로그인 시 계정에 동기화되며, 재련·치명타 계산기와 Tesseract.js OCR로 게임 화면을 인식해 젬 조합을 추천하는 시뮬레이터를 구현했습니다.",
+    demo: "https://loa-helper.o-r.kr",
+  },
+  {
+    title: "MusicLV — 악기 쇼핑몰 · 공연 예매",
+    period: "2026.07",
+    members: "1명",
+    tools: "Windows · VS Code · Claude Code",
+    image: "./assets/img/projects/musiclv.jpg",
+    stack: ["Spring Boot", "Java 21", "Thymeleaf", "Spring Security", "JPA / Hibernate", "MariaDB", "Nginx", "GitHub Actions", "OCI"],
+    desc: "부트캠프 프론트엔드 과제로 만든 스크롤 인터랙션 랜딩 페이지(canvas 이미지 시퀀스)를 드럼 연주 시퀀스로 바꾸고, 그 아래에 회원·상품·장바구니·주문·공연 예매·관리자까지 Spring Boot 백엔드를 붙여 풀스택 서비스로 확장한 프로젝트입니다. main 푸시 시 GitHub Actions가 OCI 서버에 SSH로 자동 배포합니다.",
+    demo: "https://musiclv.p-e.kr",
+    repo: "https://github.com/amibo1347/MusicLV",
+  },
+  {
+    title: "스마트 여행 플래너",
+    period: "2026.06 ~ 2026.07",
+    members: "1명",
+    tools: "Windows · VS Code · Claude Code",
+    image: "./assets/img/projects/travel-planner.jpg",
+    stack: ["Spring Boot", "Java 21", "React", "Vite (PWA)", "MySQL", "Flyway", "OAuth2", "Gemini API", "MapLibre", "Docker"],
+    desc: "여행 계획부터 예약·현지 기록·회고까지 하나로 잇는 PWA. Gemini API로 일차별 일정 초안과 회고 리포트를 생성하고, 예약 링크를 붙여넣으면 jsoup으로 Open Graph 메타를 파싱해 미리보기를 만듭니다. 사진·GPS 기록은 오프라인 큐에 쌓았다가 연결되면 자동 전송되며, Spring Boot jar 하나가 React 빌드까지 서빙합니다.",
+    demo: "https://smart-planner.o-r.kr",
+    repo: "https://github.com/amibo1347/smart-trip-guide",
+  },
   {
     title: "B2B 멀티테넌트 인트라넷 SaaS",
     period: "2026.04 ~ 2026.06",
